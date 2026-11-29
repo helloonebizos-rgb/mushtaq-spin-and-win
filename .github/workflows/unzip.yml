@@ -1,0 +1,34 @@
+name: Extract uploaded zip
+on:
+  push:
+    branches: [main]
+    paths:
+      - mushtaq-spin-and-win-standalone-deploy.zip
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip to repo root
+        run: |
+          if [ ! -f mushtaq-spin-and-win-standalone-deploy.zip ]; then echo "No zip file, nothing to do"; exit 0; fi
+          unzip -o mushtaq-spin-and-win-standalone-deploy.zip
+          shopt -s dotglob nullglob
+          mv mushtaq-spin-and-win-standalone/* .
+          rmdir mushtaq-spin-and-win-standalone
+          rm -f mushtaq-spin-and-win-standalone-deploy.zip
+          rm -rf .github
+          test -f package.json
+          test -f server.js
+          test -d public/assets
+          ls public/assets | wc -l
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes to commit"; exit 0; fi
+          git commit -m "Add Spin & Win standalone app (extracted from upload)"
+          git push
