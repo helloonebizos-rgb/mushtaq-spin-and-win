@@ -1,0 +1,17 @@
+# Render deployment for Mushtaq & Sons Spin & Win.
+# Free-tier compatible (no persistent disk — see README-DEPLOY.md:
+# on the free tier the SQLite file is lost when the service restarts
+# or redeploys, so payment records do not survive. For production,
+# add a persistent disk (paid instance) and point DATABASE_PATH at it.
+services:
+  - type: web
+    name: mushtaq-spin-and-win
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_PATH
+        value: ./data/spin-and-win.db

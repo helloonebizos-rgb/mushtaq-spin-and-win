@@ -1,0 +1,1 @@
+{"description":"Mushtaq & Sons Spin & Win — standalone Node.js server. No framework, no external dependencies: plain node:http + built-in node:sqlite.","engines":{"node":">=22.5.0"},"name":"mushtaq-spin-and-win-standalone","private":true,"scripts":{"generate-setup-code":"node scripts/generate-setup-code.js","start":"node server.js"},"type":"module","version":"1.0.0"}
